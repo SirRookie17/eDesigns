@@ -1,0 +1,14 @@
+name: edesigns_reader
+description: >
+  Readers for Brother PEC and PES embroidery design files: stitch data,
+  thread colors, design size, and a rendered preview. Core library used
+  by the eDesigns app.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.4.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^4.0.0

@@ -244,7 +244,7 @@ packages:
   edesigns_reader:
     dependency: "direct main"
     description:
-      path: "../edesigns_reader"
+      path: "packages/edesigns_reader"
       relative: true
     source: path
     version: "0.1.0"
