@@ -1,42 +1,36 @@
+name: Build Windows Release
 
-  name: Build Windows Release
+on:
+  workflow_dispatch:
 
-  on:
-    workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
 
-  jobs:
-    build-windows:
-      runs-on: windows-latest
-      steps:
-        - name: Checkout code
-          uses: actions/checkout@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-        - name: Setup Flutter
-          uses: subosito/flutter-action@v2
-          with:
-            channel: stable
+      - name: Setup Flutter (Windows PowerShell)
+        shell: pwsh
+        run: |
+          $releasesJson = Invoke-RestMethod -Uri "https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json"
+          $stableHash = $releasesJson.current_release.stable
+          $release = $releasesJson.releases | Where-Object { $_.hash -eq $stableHash } | Select-Object -First 1
+          $zipUrl = "$($releasesJson.base_url)/$($release.archive)"
+          Invoke-WebRequest -Uri $zipUrl -OutFile "$env:RUNNER_TEMP\flutter.zip"
+          Expand-Archive -Path "$env:RUNNER_TEMP\flutter.zip" -DestinationPath "$env:RUNNER_TEMP\flutter_sdk" -Force
+          "$env:RUNNER_TEMP\flutter_sdk\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
-        - name: Enable Windows desktop
-          run: flutter config --enable-windows-desktop
+      - name: Install dependencies
+        run: flutter pub get
 
-        - name: Install dependencies
-          run: flutter pub get
+      - name: Build Windows release
+        run: flutter build windows --release
 
-        - name: Build Windows release
-          run: flutter build windows --release
-
-        - name: Package release folder
-          shell: pwsh
-          run: |
-            $releaseDir = Get-ChildItem -Path "build\windows" -Filter "Release" -Directory -Recurse | Select-Object -First 1
-            if (-not $releaseDir) {
-              throw "Release folder not found under build\\windows"
-            }
-            Compress-Archive -Path "$($releaseDir.FullName)\*" -DestinationPath "eDesigns-Windows.zip" -Force
-
-        - name: Upload release artifact
-          uses: actions/upload-artifact@v4
-          with:
-            name: eDesigns-Windows
-            path: build/windows/x64/runner/Release/
-            if-no-files-found: error
+      - name: Upload Windows Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eDesigns-Windows
+          path: build/windows/**/runner/Release/
+          if-no-files-found: error
