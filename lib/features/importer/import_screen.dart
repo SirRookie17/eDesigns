@@ -360,7 +360,7 @@ class _SummaryBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.green.withOpacity(0.08),
+        color: Colors.green.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
@@ -401,21 +401,26 @@ class _InternalGroupCard extends StatelessWidget {
             child: Text('${group.files.length} copies — $label',
                 style: Theme.of(context).textTheme.titleSmall),
           ),
-          for (final f in group.files)
-            RadioListTile<int>(
-              value: f.id,
-              groupValue: selectedKeepId,
-              onChanged: (id) {
-                if (id != null) onKeepChanged(id);
-              },
-              secondary: FileThumbnail(
-                absolutePath: candidatesById[f.id].absolutePath,
-                size: 48,
-              ),
-              title: Text(candidatesById[f.id].fileName),
-              subtitle: Text(p.dirname(candidatesById[f.id].absolutePath)),
-              dense: true,
+          RadioGroup<int>(
+            groupValue: selectedKeepId,
+            onChanged: (id) {
+              if (id != null) onKeepChanged(id);
+            },
+            child: Column(
+              children: [
+                for (final file in group.files)
+                  RadioListTile<int>(
+                    value: file.id,
+                    secondary: FileThumbnail(absolutePath: file.absolutePath, size: 48),
+                    title: Text(file.fileName),
+                    subtitle: Text(
+                      '${file.format.toUpperCase()}  ·  ${p.dirname(file.absolutePath)}',
+                    ),
+                    dense: true,
+                  ),
+              ],
             ),
+          )
         ],
       ),
     );

@@ -70,7 +70,7 @@ class PecReader {
   }
 
   int _u8(int offset) => _data.getUint8(blockStart + offset);
-  int _u16le(int offset) => _data.getUint16(blockStart + offset, Endian.little);
+  // int _u16le(int offset) => _data.getUint16(blockStart + offset, Endian.little);
 
   /// Decodes the PEC block starting at [blockStart].
   EmbroideryDesign decode() {

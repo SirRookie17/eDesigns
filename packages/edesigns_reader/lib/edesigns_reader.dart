@@ -1,5 +1,4 @@
-/// Readers for Brother PEC and PES embroidery design files.
-library edesigns_reader;
+// Readers for Brother PEC and PES embroidery design files.
 
 export 'src/models.dart';
 export 'src/thread_palette.dart' show pecThreadForByte, kPecThreadPalette;

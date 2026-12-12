@@ -168,7 +168,7 @@ class _DesignTransferScreenState extends State<DesignTransferScreen> {
             '-NoProfile',
             '-NonInteractive',
             '-Command',
-            "([System.IO.DriveInfo]::new('${driveLetter}:')).AvailableFreeSpace",
+            "([System.IO.DriveInfo]::new('$driveLetter:')).AvailableFreeSpace",
           ],
         );
         if (result.exitCode != 0) return null;

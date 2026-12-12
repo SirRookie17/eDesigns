@@ -281,20 +281,26 @@ class _GroupCard extends StatelessWidget {
               ],
             ),
           ),
-          for (final file in group.files)
-            RadioListTile<int>(
-              value: file.id,
-              groupValue: selectedKeepId,
-              onChanged: (id) {
-                if (id != null) onKeepChanged(id);
-              },
-              secondary: FileThumbnail(absolutePath: file.absolutePath, size: 48),
-              title: Text(file.fileName),
-              subtitle: Text(
-                '${file.format.toUpperCase()}  ·  ${p.dirname(file.absolutePath)}',
-              ),
-              dense: true,
+          RadioGroup<int>(
+            groupValue: selectedKeepId,
+            onChanged: (id) {
+              if (id != null) onKeepChanged(id);
+            },
+            child: Column(
+              children: [
+                for (final file in group.files)
+                  RadioListTile<int>(
+                    value: file.id,
+                    secondary: FileThumbnail(absolutePath: file.absolutePath, size: 48),
+                    title: Text(file.fileName),
+                    subtitle: Text(
+                      '${file.format.toUpperCase()}  ·  ${p.dirname(file.absolutePath)}',
+                    ),
+                    dense: true,
+                  ),
+              ],
             ),
+          )
         ],
       ),
     );

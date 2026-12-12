@@ -30,7 +30,7 @@ class FileThumbnail extends StatelessWidget {
               message: 'Could not read this file:\n${snapshot.error}',
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.08),
+                  color: Colors.red.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Icon(Icons.broken_image_outlined, color: Colors.red),
